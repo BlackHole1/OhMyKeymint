@@ -70,7 +70,7 @@ jobs:
           -DCMAKE_CXX_FLAGS=-mno-outline-atomics \
           -DANDROID_ABI=arm64-v8a \
           -DANDROID_PLATFORM=android-33
-        export BINDGEN_EXTRA_CLANG_ARGS="--sysroot=$ANDROID_SDK_ROOT/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/sysroot -I$ANDROID_SDK_ROOT/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android"
+        export BINDGEN_EXTRA_CLANG_ARGS="--target=aarch64-linux-android33 --sysroot=$ANDROID_SDK_ROOT/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/sysroot -I$ANDROID_SDK_ROOT/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android"
         ninja -j$(nproc) -C build bssl_sys crypto ssl
     - name: Tar BoringSSL
       run: |

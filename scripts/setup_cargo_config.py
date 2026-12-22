@@ -102,8 +102,8 @@ def render_config(ndk_root: Path, host_tag: str, api_level: int) -> str:
     # sysroot should use slash, not backslash
     sysroot_with_slashes = str(sysroot).replace('\\', '/')
 
-    aarch64_bindgen = f"--sysroot={sysroot_with_slashes} -I{sysroot / 'usr' / 'include' / 'aarch64-linux-android'}"
-    x86_64_bindgen = f"--sysroot={sysroot_with_slashes} -I{sysroot / 'usr' / 'include' / 'x86_64-linux-android'}"
+    aarch64_bindgen = f"--target=aarch64-linux-android{api_level} --sysroot={sysroot_with_slashes} -I{sysroot / 'usr' / 'include' / 'aarch64-linux-android'}"
+    x86_64_bindgen = f"--target=x86_64-linux-android{api_level} --sysroot={sysroot_with_slashes} -I{sysroot / 'usr' / 'include' / 'x86_64-linux-android'}"
 
     return "\n".join(
         [
