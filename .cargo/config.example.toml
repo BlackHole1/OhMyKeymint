@@ -34,9 +34,11 @@
 
 [target.aarch64-linux-android]
 linker = "AARCH64_CLANG_PATH"
+rustflags = ["--remap-path-prefix=src/keymaster/=system/security/keystore2/src/"]
 
 [target.x86_64-linux-android]
 linker = "X86_64_CLANG_PATH"
+rustflags = ["--remap-path-prefix=src/keymaster/=system/security/keystore2/src/"]
 
 [env]
 CC_aarch64_linux_android = "AARCH64_CLANG_PATH"
